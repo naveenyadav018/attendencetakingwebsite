@@ -1,0 +1,24 @@
+{% extends 'basice.html' %}
+{% block body %}
+    
+
+<!-- ===========login page================= -->
+<div class="contaner">
+    <form class="mx-100" style="margin-left: 100px; margin-right: 100px;" action="/login" method="post">
+        <h1>Login</h1>
+        <div class="mb-3">
+            <label for="username" class="form-label">User Email</label>
+            <input type="email" class="form-control" id="username" name="username" aria-describedby="emailHelp">
+            
+        </div>
+        <div class="mb-3">
+            <label for="password" class="form-label">Password</label>
+            <input type="password"  name="password" class="form-control" id="password">
+        </div>
+        
+        <button type="submit" class="btn btn-primary">login</button>
+        <p>New user?<a href="/regster">Register</a></p>
+    </form>
+</div>
+
+{% endblock body %}

@@ -1,0 +1,46 @@
+{% extends 'basice.html' %}
+{% block body %}
+<div class="tab">
+    <table class="table">
+        {% if students|length == 0 %}
+
+        <div class="alert alert-dark" role="alert">
+            No Student found. Add your first Student now!
+        </div>
+        {% else %}
+        <thead>
+            <tr>
+                <th scope="col">Roll No.</th>
+                <th scope="col">First name</th>
+                <th scope="col">Last name</th>
+                <th scope="col">Attendance</th>
+                <th scope="col">Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for new_students in students %}
+            <tr>
+                <td scope="row">{{ loop.index }}</td>
+                <td>{{new_students.first_name}}</td>
+                <td>{{new_students.last_name}}</td>
+                <td><input type="radio" name="attendance_{{new_students.id}}" value="Present" id="attendance">Present
+                    <input type="radio" name="attendance_{{new_students.id}}" value="Aubsent" id="attendance">Aubsent
+                </td>
+                <td>
+                    <a href="/update/{{new_students.id}}" type="button"
+                        class="btn btn-outline-dark btn-sm mx-1">Update</a>
+                        <a href="/delete/{{new_students.id}}" type="button"
+                            class="btn btn-outline-dark btn-sm mx-1">Delete</a>
+
+                </td>
+            </tr>
+            {% endfor %}
+
+
+        </tbody>
+    </table>
+    {% endif %}
+    <form method="POST"><button type="submit" class="btn btn-primary" name="submit">Submit</button></form>
+     <br><a href="/add_student" class="btn btn-primary " name="Add_Student">Add student</a>
+</div>
+{% endblock body %}
